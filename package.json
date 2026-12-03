@@ -1,0 +1,16 @@
+{
+    "name": "the-nut",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "@supabase/supabase-js": "^2.49.4"
+    },
+    "devDependencies": {
+        "typescript": "^5.7.3",
+        "vite": "^6.1.0"
+    }
+}
