@@ -114,4 +114,3 @@ export function render(
 
     ctx.restore();
 }
-\r\n

@@ -4,12 +4,12 @@ import type { HighScore } from '../constants';
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
-if (!supabaseUrl || !supabaseAnonKey) {
-    throw new Error('Missing VITE_SUPABASE_URL or VITE_SUPABASE_ANON_KEY');
-}
-const supabase = createClient(supabaseUrl, supabaseAnonKey);
+const supabase = supabaseUrl && supabaseAnonKey
+    ? createClient(supabaseUrl, supabaseAnonKey)
+    : null;
 
 export async function getHighScores(limit = 10): Promise<HighScore[]> {
+    if (!supabase) return [];
     const { data, error } = await supabase
         .from('high_scores')
         .select('id, player_name, score, mode, unlocked_secret, created_at')
@@ -26,6 +26,7 @@ export async function submitScore(
     mode: 'normal' | 'secret',
     unlockedSecret: boolean,
 ): Promise<void> {
+    if (!supabase) return;
     const { error } = await supabase.from('high_scores').insert({
         player_name: playerName,
         score,
@@ -35,5 +36,3 @@ export async function submitScore(
 
     if (error) throw error;
 }
-
-\r\n
